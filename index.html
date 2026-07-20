@@ -176,6 +176,50 @@
         transition:opacity .25s;cursor:pointer;}
     #top.show{opacity:1;pointer-events:auto;}
 
+    /* ===== 원리 흐름도 (큰 그림) ===== */
+    .bigpic{background:var(--card);border:1px solid var(--line);border-radius:18px;
+        padding:18px 16px;margin:12px 0;box-shadow:0 3px 10px rgba(27,35,82,.05);}
+    .flow{display:flex;align-items:stretch;gap:8px;margin:14px 0 6px;}
+    .flow .step{flex:1;text-align:center;background:#f4f7ff;border:1.5px solid #cdd9f5;
+        border-radius:12px;padding:11px 6px;}
+    .flow .step .ic{font-size:22px;} .flow .step .nm{font-weight:800;font-size:13px;color:var(--indigo);margin-top:2px;}
+    .flow .step .sm{font-size:11px;color:var(--soft);}
+    .flow .arw{flex:none;display:flex;align-items:center;color:var(--blue);font-weight:800;font-size:16px;}
+    .twobig{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;}
+    .twobig .card{flex:1;min-width:150px;border-radius:12px;padding:12px 13px;font-size:14px;}
+    .twobig .easy{background:#eafaf1;border:1.5px solid #b6e6cd;}
+    .twobig .hard{background:#fff4f4;border:1.5px solid #f6cccc;}
+    .twobig .card b{display:block;margin-bottom:3px;}
+    .twobig .easy b{color:#12a86e;} .twobig .hard b{color:#e05656;}
+
+    /* ===== 박사님의 설명 (접이식) ===== */
+    details.explain{background:#f7f9ff;border:1.5px solid #d3ddf6;border-radius:14px;
+        margin-top:14px;overflow:hidden;}
+    details.explain summary{cursor:pointer;padding:13px 15px;font-weight:800;font-size:14.5px;
+        color:var(--blue);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+    details.explain summary::-webkit-details-marker{display:none;}
+    details.explain summary .chev{transition:transform .2s;font-size:12px;}
+    details.explain[open] summary .chev{transform:rotate(180deg);}
+    details.explain .xb{padding:2px 16px 15px;border-top:1px solid #e4ebfa;font-size:14.7px;color:#3c4763;line-height:1.72;}
+    details.explain .xb p{margin:9px 0;}
+    .qh{font-weight:800;color:var(--indigo);margin-top:12px;display:block;font-size:14.5px;}
+    .qh .qi{color:var(--blue);}
+    .ex{background:#fff;border:1px dashed #c6d0ee;border-radius:10px;padding:10px 12px;margin:8px 0;
+        font-size:13.8px;font-family:var(--mono);color:var(--indigo);line-height:1.7;}
+    .weak{background:#fff8e6;border:1px solid #f2dfa1;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px;}
+    .weak b{color:#c58a12;}
+    .link-note{background:#eef3ff;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700;color:var(--blue);display:inline-block;margin-top:4px;}
+
+    /* ===== 정리 표 ===== */
+    .recap table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px;
+        border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+    .recap th{background:var(--indigo);color:#fff;padding:9px 10px;text-align:left;font-size:13px;}
+    .recap td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+    .recap tr:nth-child(even) td{background:#f5f8fe;}
+    .recap .big-idea{background:linear-gradient(135deg,#1b2352,#3a2f7a);color:#fff;border-radius:14px;
+        padding:16px;margin-top:14px;text-align:center;font-size:15px;line-height:1.6;}
+    .recap .big-idea b{color:var(--gold);}
+
     @media (prefers-reduced-motion: reduce){*{transition:none!important;}}
 </style>
 </head>
@@ -195,12 +239,14 @@
 
 <nav>
     <a href="#intro">암호란?</a>
+    <a href="#how">작동 원리</a>
     <a href="#life">생활 속 암호 5</a>
     <a href="#m1">숫자 암호</a>
     <a href="#m2">시저 암호</a>
     <a href="#m3">이진수</a>
     <a href="#m4">소수 사냥</a>
     <a href="#m5">바코드</a>
+    <a href="#recap">정리</a>
 </nav>
 
 <main>
@@ -210,7 +256,31 @@
     <div class="eyebrow">START</div>
     <h2>암호가 뭐예요?</h2>
     <p class="intro"><span class="term">암호</span>는 <strong>나랑 친구만 알아볼 수 있게</strong> 글자를 바꾸는 <strong>비밀 규칙</strong>이에요.</p>
-    <p class="intro">그 규칙을 만드는 게 바로 <span class="hl">수학</span>이랍니다! 아래에서 진짜 암호를 직접 만들어 볼 거예요. 🕵️</p>
+    <p class="intro">그 규칙을 만드는 게 바로 <span class="hl">수학</span>이랍니다! 먼저 암호가 어떻게 작동하는지 큰 그림을 보고, 아래에서 직접 만들어 볼 거예요. 🕵️</p>
+</section>
+
+<!-- 큰 그림: 원리 -->
+<section id="how">
+    <div class="eyebrow">BIG PICTURE</div>
+    <h2>암호는 어떻게 작동할까?</h2>
+    <p class="intro">암호는 <strong>바꾸기 → 보내기 → 되돌리기</strong> 세 단계로 움직여요.</p>
+    <div class="bigpic">
+        <div class="flow">
+            <div class="step"><div class="ic">📝</div><div class="nm">평문</div><div class="sm">원래 말</div></div>
+            <div class="arw">→</div>
+            <div class="step"><div class="ic">🔒</div><div class="nm">암호문</div><div class="sm">숨긴 말</div></div>
+            <div class="arw">→</div>
+            <div class="step"><div class="ic">📝</div><div class="nm">평문</div><div class="sm">다시 원래 말</div></div>
+        </div>
+        <p style="font-size:14px;color:#4a5675;text-align:center;margin:2px 0 4px;">🔑 <strong>열쇠 + 수학 규칙</strong>으로 바꾸고, 받는 친구는 <strong>같은 열쇠</strong>로 거꾸로 계산해 되돌려요.</p>
+
+        <p class="intro" style="margin-top:14px;font-weight:800;color:var(--indigo);">좋은 암호의 두 가지 비밀 🤫</p>
+        <div class="twobig">
+            <div class="card easy"><b>✅ 쉽게 되돌리기</b>열쇠를 아는 친구는 <strong>금방</strong> 풀 수 있어야 해요.</div>
+            <div class="card hard"><b>🚫 어렵게 막기</b>열쇠를 모르는 사람은 <strong>아주 오래</strong> 걸리게 해요.</div>
+        </div>
+        <p style="font-size:14.5px;color:#3c4763;text-align:center;margin-top:12px;">이 <span class="hl">쉬움</span>과 <span class="hl">어려움</span>을 조절하는 게 바로 <strong>수학</strong>이에요!</p>
+    </div>
 </section>
 
 <!-- 생활 속 암호 5가지 -->
@@ -284,6 +354,17 @@
             <button class="act unlock-btn" onclick="m1toLetter()">🔓 글자로 바꾸기</button>
         </div>
         <div class="result"><span class="rlabel">결과</span><div class="code-out" id="m1out"><span class="muted">여기에 암호가 나타나요</span></div></div>
+        <details class="explain">
+            <summary><span>🎓 박사님의 설명 — 왜 숫자로 바꿔요?</span><span class="chev">▾</span></summary>
+            <div class="xb">
+                <span class="qh"><span class="qi">Q.</span> 이게 왜 암호랑 관련 있어요?</span>
+                <p>컴퓨터와 수학은 글자를 바로 계산할 수 없어요. 그래서 <strong>글자를 숫자로 바꾸는 것</strong>이 모든 암호의 <strong>첫걸음</strong>이에요. 숫자가 되어야 더하고, 밀고, 섞을 수 있거든요.</p>
+                <div class="ex">CAT → C=3, A=1, T=20 → 3-1-20</div>
+                <div class="weak"><b>하지만!</b> A=1은 누구나 아는 뻔한 규칙이라, 이것만으로는 금방 들켜요.</div>
+                <p>그래서 다음 실험에서는 숫자를 <strong>밀어서</strong> 더 어렵게 만들어요.</p>
+                <span class="link-note">➡️ 실험 2 · 시저 암호로 이어져요</span>
+            </div>
+        </details>
     </div>
 </section>
 
@@ -308,6 +389,18 @@
             <button class="act unlock-btn" onclick="m2mode('dec')">🔓 암호 풀기</button>
         </div>
         <div class="result"><span class="rlabel" id="m2rlabel">암호문</span><div class="code-out" id="m2out"><span class="muted">문장을 넣으면 바로 바뀌어요</span></div></div>
+        <details class="explain">
+            <summary><span>🎓 박사님의 설명 — 밀기 속에 숨은 수학</span><span class="chev">▾</span></summary>
+            <div class="xb">
+                <span class="qh"><span class="qi">Q.</span> 어떤 수학이 숨어 있어요?</span>
+                <p>밀기는 <strong>더하기</strong>예요. 열쇠가 3이면 글자 번호에 3을 더해요. 되돌릴 땐 <strong>빼기</strong>(−3)를 하면 원래대로 돌아와요.</p>
+                <div class="ex">암호화 : D(3) + 3 = 6 → G<br>되돌리기 : G(6) − 3 = 3 → D</div>
+                <span class="qh"><span class="qi">Q.</span> 26을 넘으면 어떡해요? (시계 수학)</span>
+                <p>Y(24)에 3을 더하면 27! 그런데 알파벳은 25까지뿐이라 <strong>한 바퀴 돌아</strong> 다시 앞으로 와요. 27−26=1 → B. 시계에서 <strong>11시+3시간=2시</strong>가 되는 것과 똑같죠. 이걸 <strong>나머지</strong>라고 해요.</p>
+                <div class="weak"><b>약점 발견!</b> 열쇠는 1~25, 딱 <strong>25가지</strong>뿐이에요. 나쁜 사람이 25개를 다 넣어보면 풀려요. → "경우의 수가 적으면 약하다!"</div>
+                <p>그래서 진짜 암호는 경우의 수를 <strong>어마어마하게</strong> 늘린답니다.</p>
+            </div>
+        </details>
     </div>
 </section>
 
@@ -320,6 +413,17 @@
         <input type="number" id="m3in" placeholder="예: 15" min="0" max="255" oninput="m3run()">
         <div class="bulbs" id="m3bulbs"></div>
         <div class="result"><span class="rlabel">이진수 (0과 1)</span><div class="code-out" id="m3out"><span class="muted">숫자를 넣어 보세요</span></div></div>
+        <details class="explain">
+            <summary><span>🎓 박사님의 설명 — 컴퓨터의 0과 1</span><span class="chev">▾</span></summary>
+            <div class="xb">
+                <span class="qh"><span class="qi">Q.</span> 컴퓨터는 왜 0과 1만 써요?</span>
+                <p>컴퓨터 속에는 아주 작은 <strong>전기 스위치</strong>가 수십억 개 있어요. 켜지면 1, 꺼지면 0! 그래서 숫자도 글자도 그림도 전부 0과 1로 저장돼요.</p>
+                <span class="qh"><span class="qi">Q.</span> 그럼 글자는 어떻게 저장해요?</span>
+                <p>실험 1처럼 글자마다 숫자를 정해뒀어요. 컴퓨터는 A를 <strong>65</strong>로 약속했죠. 그 65를 다시 0과 1로 바꾸면 컴퓨터가 저장하는 A의 진짜 모습이 돼요.</p>
+                <div class="ex">A → 65 → 1000001</div>
+                <p>컴퓨터 암호는 이 <strong>0과 1을 열쇠에 맞춰 뒤집고 섞어서</strong> 만들어요. 아주 빠르고, 열쇠로 되돌리기도 쉽답니다.</p>
+            </div>
+        </details>
     </div>
 </section>
 
@@ -338,6 +442,18 @@
             <button onclick="sieveReset()">↺ 다시</button>
         </div>
         <div class="sieve-count" id="m4count">1은 소수가 아니에요. 배수를 지우고 남는 수가 소수예요!</div>
+        <details class="explain">
+            <summary><span>🎓 박사님의 설명 — 소수가 인터넷을 지켜요</span><span class="chev">▾</span></summary>
+            <div class="xb">
+                <span class="qh"><span class="qi">Q.</span> 소수가 뭐가 그렇게 특별해요?</span>
+                <p>소수는 <strong>더 이상 쪼갤 수 없는 '수의 벽돌'</strong>이에요. 4는 2×2로 쪼개지지만, 5는 안 쪼개져요. 모든 수는 이 소수 벽돌로 만들어져 있어요.</p>
+                <span class="qh"><span class="qi">Q.</span> 왜 암호에 소수를 써요?</span>
+                <p>비밀은 <strong>곱하긴 쉽고, 되돌리긴 어렵다</strong>는 성질이에요.</p>
+                <div class="ex">쉬움 : 5 × 7 = 35  (몇 초!)<br>어려움 : 35는 어떤 두 소수의 곱? (하나씩 나눠봐야…)</div>
+                <p>진짜 인터넷 암호는 <strong>수백 자리 소수</strong>를 곱해요. 그러면 되돌리는 데 슈퍼컴퓨터도 <strong>수백 년</strong>! 그래서 열쇠를 모르는 사람은 못 풀어요. 앞으로 가긴 쉬운데 뒤로 오긴 너무 어려운 <strong>'일방통행 길'</strong> 같죠.</p>
+                <span class="link-note">🔒 생활 속 암호 3번 '인터넷 자물쇠'가 바로 이 원리예요</span>
+            </div>
+        </details>
     </div>
 </section>
 
@@ -352,7 +468,34 @@
             <button class="act blue-btn" onclick="m5run()">🧮 검사숫자 계산하기</button>
         </div>
         <div class="result"><span class="rlabel">계산 과정</span><div class="code-out" id="m5out"><span class="muted">숫자를 넣어 보세요</span></div></div>
+        <details class="explain">
+            <summary><span>🎓 박사님의 설명 — 실수를 잡아내는 암호</span><span class="chev">▾</span></summary>
+            <div class="xb">
+                <span class="qh"><span class="qi">Q.</span> 이것도 비밀을 숨기는 암호예요?</span>
+                <p>아니에요! 이건 조금 특별해요. 비밀을 숨기는 게 아니라 <strong>실수를 잡아내는 암호</strong>랍니다.</p>
+                <span class="qh"><span class="qi">Q.</span> 어떻게 실수를 잡아요? (나머지)</span>
+                <p>검사숫자는 숫자들의 <strong>지문</strong> 같은 거예요. 숫자 하나만 잘못 눌러도 <strong>합이 달라지고 → 나머지가 안 맞아서</strong> 기계가 "삑! 틀렸어요" 하고 알려줘요.</p>
+                <div class="ex">맞음 : 4+3+7=14 → 나머지 4 ✅<br>실수 : 4+8+7=19 → 나머지 9 ❌ (검사숫자 4와 안 맞음!)</div>
+                <p>진짜 바코드는 자리마다 다른 무게를 주는 더 똑똑한 규칙을 쓰지만, 핵심은 똑같이 <strong>나머지</strong>예요.</p>
+            </div>
+        </details>
     </div>
+</section>
+
+<!-- 정리 -->
+<section class="recap" id="recap">
+    <div class="eyebrow">SUMMARY</div>
+    <h2>정리 · 수학이 암호를 만든다</h2>
+    <p class="intro">실험에서 만난 수학이 암호에서 무슨 일을 했는지 모아봤어요.</p>
+    <table>
+        <tr><th>수학</th><th>실험</th><th>암호에서 하는 일</th></tr>
+        <tr><td><b>글자 → 숫자</b></td><td>실험 1</td><td>암호의 첫걸음</td></tr>
+        <tr><td><b>더하기·나머지</b></td><td>실험 2</td><td>글자를 밀어 숨김</td></tr>
+        <tr><td><b>이진법 (0·1)</b></td><td>실험 3</td><td>컴퓨터가 저장</td></tr>
+        <tr><td><b>소수</b></td><td>실험 4</td><td>인터넷 비밀 보호</td></tr>
+        <tr><td><b>나머지</b></td><td>실험 5</td><td>실수 잡아내기</td></tr>
+    </table>
+    <div class="big-idea">암호는 결국 <b>쉽게 되돌리기</b>와 <b>어렵게 막기</b>를<br>수학으로 조절하는 놀이예요! 🔐</div>
 </section>
 
 </main>
