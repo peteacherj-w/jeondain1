@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전다인 미래똑똑박사의 수학으로 보는 암호 세계</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gothic+A1:wght@400;500;700;800;900&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    :root{
+        --indigo:#1b2352; --violet:#3a2f7a; --blue:#4b5bd6;
+        --gold:#ffca3a; --mint:#28c98b; --coral:#ff6b6b;
+        --ink:#242b40; --soft:#5f6b86; --line:#e3e8f4;
+        --bg:#eef1fa; --card:#ffffff;
+        --disp:"Do Hyeon","Gothic A1",sans-serif;
+        --body:"Gothic A1",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+        --mono:"Nanum Gothic Coding","Courier New",monospace;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--body);color:var(--ink);background:var(--bg);
+        line-height:1.7;font-size:16px;-webkit-text-size-adjust:100%;}
+    .wrap{max-width:600px;margin:0 auto;background:var(--bg);min-height:100vh;}
+
+    /* ===== 표지 (밤하늘 해독 연구소) ===== */
+    header{
+        position:relative;overflow:hidden;
+        background:radial-gradient(120% 90% at 30% 0%,#3a2f7a 0%,#1b2352 60%,#141a3d 100%);
+        color:#fff;padding:40px 24px 46px;text-align:center;
+    }
+    header .stars{position:absolute;inset:0;background-image:
+        radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),
+        radial-gradient(1.5px 1.5px at 70% 20%,#ffe9a8,transparent),
+        radial-gradient(1px 1px at 45% 60%,#fff,transparent),
+        radial-gradient(1.5px 1.5px at 85% 55%,#fff,transparent),
+        radial-gradient(1px 1px at 30% 80%,#cfe3ff,transparent),
+        radial-gradient(1.5px 1.5px at 60% 78%,#fff,transparent);
+        opacity:.7;}
+    header .inner{position:relative;z-index:2;}
+    .lab-badge{display:inline-block;background:rgba(255,202,58,.18);
+        border:1.5px solid rgba(255,202,58,.5);color:var(--gold);
+        padding:5px 15px;border-radius:999px;font-weight:700;font-size:13px;
+        letter-spacing:.5px;margin-bottom:16px;}
+    .lock{font-size:52px;line-height:1;filter:drop-shadow(0 4px 14px rgba(255,202,58,.35));}
+    header h1{font-family:var(--disp);font-size:32px;font-weight:400;
+        line-height:1.25;margin:10px 0 6px;letter-spacing:.5px;}
+    header h1 .accent{color:var(--gold);}
+    .byline{font-size:15px;color:#c8d0f0;margin-bottom:4px;}
+    .byline b{color:#fff;font-weight:800;}
+    .level{display:inline-block;margin-top:12px;background:rgba(255,255,255,.12);
+        padding:5px 14px;border-radius:999px;font-size:12.5px;color:#dfe5ff;}
+
+    /* ===== 목차 칩 ===== */
+    nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);
+        backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+        padding:10px 0;overflow-x:auto;white-space:nowrap;
+        -webkit-overflow-scrolling:touch;}
+    nav::-webkit-scrollbar{display:none;}
+    nav a{display:inline-block;margin:0 4px;padding:8px 15px;background:#eef1fb;
+        color:var(--blue);border-radius:999px;font-size:14px;font-weight:700;
+        text-decoration:none;}
+    nav a:first-child{margin-left:16px;} nav a:last-child{margin-right:16px;}
+    nav a:active{background:var(--blue);color:#fff;}
+
+    main{padding:8px 18px 46px;}
+    section{padding:26px 0 8px;}
+    .eyebrow{font-size:13px;font-weight:800;color:var(--blue);letter-spacing:1px;}
+    h2{font-family:var(--disp);font-weight:400;font-size:25px;color:var(--indigo);
+        margin:4px 0 6px;letter-spacing:.5px;scroll-margin-top:64px;}
+    .intro{font-size:16.5px;color:#3c4763;margin-bottom:8px;}
+    strong{color:#1a2140;font-weight:800;} .term{color:var(--blue);font-weight:800;}
+    .hl{background:linear-gradient(transparent 55%,#ffe58a 55%);font-weight:800;padding:0 2px;}
+
+    /* ===== 생활 속 암호 카드 ===== */
+    .life-card{display:flex;gap:14px;align-items:flex-start;background:var(--card);
+        border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin:12px 0;
+        box-shadow:0 3px 10px rgba(27,35,82,.05);}
+    .life-num{flex:none;width:34px;height:34px;border-radius:11px;
+        background:linear-gradient(145deg,#4b5bd6,#6a4fd0);color:#fff;
+        font-family:var(--disp);font-size:18px;
+        display:flex;align-items:center;justify-content:center;}
+    .life-body{flex:1;}
+    .life-title{font-weight:800;font-size:16.5px;margin-bottom:2px;}
+    .life-title .emo{margin-right:5px;}
+    .life-desc{font-size:14.7px;color:#4a5675;line-height:1.6;}
+    .math-tag{display:inline-block;margin-top:8px;background:#fff6dc;color:#a9791b;
+        border:1px solid #f2dfa1;border-radius:999px;padding:3px 11px;
+        font-size:12.5px;font-weight:800;}
+
+    /* ===== 실험실 소개 배너 ===== */
+    .lab-banner{background:linear-gradient(135deg,#1b2352,#3a2f7a);color:#fff;
+        border-radius:18px;padding:20px 20px 18px;margin:6px 0 4px;text-align:center;
+        position:relative;overflow:hidden;}
+    .lab-banner h2{color:#fff;margin:6px 0 6px;}
+    .lab-banner p{color:#d3daf7;font-size:14.5px;}
+    .lab-banner .beaker{font-size:38px;}
+
+    /* ===== 미션(도구) 카드 ===== */
+    .tool{background:var(--card);border:1px solid var(--line);border-radius:18px;
+        padding:18px 17px;margin:16px 0;box-shadow:0 4px 14px rgba(27,35,82,.06);}
+    .tool-head{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+    .tool-tag{flex:none;background:var(--indigo);color:#fff;font-family:var(--disp);
+        font-size:13px;padding:3px 10px;border-radius:8px;}
+    .tool-title{font-weight:800;font-size:17px;}
+    .tool-sub{font-size:13.8px;color:var(--soft);margin-bottom:12px;}
+    label.fld{display:block;font-size:13.5px;font-weight:700;color:#42506f;margin:10px 0 5px;}
+    input[type=text],input[type=number]{width:100%;font-family:var(--body);font-size:17px;
+        padding:13px 14px;border:2px solid #dbe2f3;border-radius:12px;background:#fafbff;
+        color:var(--ink);outline:none;}
+    input:focus{border-color:var(--blue);background:#fff;}
+    .btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;}
+    button.act{flex:1;min-width:120px;font-family:var(--body);font-weight:800;font-size:15.5px;
+        padding:13px 10px;border:none;border-radius:12px;cursor:pointer;color:#fff;
+        transition:transform .08s ease,filter .15s ease;}
+    button.act:active{transform:scale(.97);}
+    .lock-btn{background:linear-gradient(145deg,#f5b400,#f79000);color:#3a2600;}
+    .unlock-btn{background:linear-gradient(145deg,#2bd08f,#12a86e);}
+    .blue-btn{background:linear-gradient(145deg,#5566df,#4b5bd6);}
+    .ghost{flex:none;min-width:auto;background:#eef1fb;color:var(--blue);padding:13px 16px;}
+
+    .result{margin-top:14px;background:#f4f6fd;border:1.5px dashed #c6d0ee;border-radius:12px;
+        padding:14px;min-height:52px;}
+    .result .rlabel{font-size:12px;font-weight:800;color:var(--blue);display:block;margin-bottom:6px;letter-spacing:.5px;}
+    .code-out{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--indigo);
+        word-break:break-all;line-height:1.6;}
+    .muted{color:#95a0bd;font-family:var(--body);font-size:14.5px;font-weight:600;}
+
+    /* 시저 슬라이더 */
+    .keyrow{display:flex;align-items:center;gap:12px;margin-top:4px;}
+    .keyrow input[type=range]{flex:1;accent-color:var(--blue);height:26px;}
+    .keyval{flex:none;font-family:var(--disp);font-size:22px;color:var(--blue);
+        min-width:40px;text-align:center;}
+    .maprow{margin-top:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+        background:#101736;border-radius:10px;padding:10px 12px;}
+    .maprow div{font-family:var(--mono);font-size:13px;white-space:nowrap;letter-spacing:3px;}
+    .maprow .top{color:#8ea0e0;} .maprow .bot{color:var(--gold);margin-top:3px;}
+
+    /* 이진수 전구 */
+    .bulbs{display:flex;gap:5px;justify-content:center;margin-top:12px;flex-wrap:nowrap;}
+    .bulb{flex:1 1 0;min-width:0;text-align:center;}
+    .bulb .dot{height:36px;border-radius:9px;background:#e6eaf6;border:2px solid #d3daee;
+        display:flex;align-items:center;justify-content:center;font-family:var(--mono);
+        font-weight:700;font-size:15px;color:#aeb8d4;transition:all .2s;}
+    .bulb.on .dot{background:linear-gradient(145deg,#ffd84a,#f9a825);border-color:#f9a825;
+        color:#3a2600;box-shadow:0 0 14px rgba(249,168,37,.5);}
+    .bulb .pv{font-size:11px;color:var(--soft);margin-top:3px;font-weight:700;}
+
+    /* 소수 그리드 */
+    .sieve{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:12px;}
+    .cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+        border-radius:8px;background:#f0f3fc;border:1.5px solid #e0e6f6;
+        font-family:var(--mono);font-weight:700;font-size:13px;color:#42506f;
+        transition:all .18s;user-select:none;}
+    .cell.crossed{background:#eef0f4;color:#c2c9d8;text-decoration:line-through;
+        border-color:#e6e9f0;transform:scale(.9);opacity:.6;}
+    .cell.prime{background:linear-gradient(145deg,#2bd08f,#12a86e);color:#fff;
+        border-color:#12a86e;box-shadow:0 3px 8px rgba(18,168,110,.3);}
+    .cell.one{background:#fbeaea;color:#d98a8a;border-color:#f3d4d4;}
+    .sieve-btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+    .sieve-btns button{font-family:var(--body);font-weight:700;font-size:13.5px;
+        padding:9px 12px;border:1.5px solid #d3daee;border-radius:10px;background:#fff;
+        color:#42506f;cursor:pointer;}
+    .sieve-btns button:active{background:#eef1fb;}
+    .sieve-count{margin-top:12px;text-align:center;font-weight:800;font-size:15px;color:var(--indigo);}
+    .sieve-count b{color:var(--mint);font-size:20px;font-family:var(--disp);}
+
+    footer{background:radial-gradient(120% 120% at 50% 0%,#3a2f7a,#141a3d);
+        color:#c8d0f0;text-align:center;padding:26px 20px;margin-top:20px;}
+    footer .fl{font-family:var(--disp);font-size:17px;color:#fff;margin-bottom:4px;}
+    footer .fs{font-size:12.5px;opacity:.8;}
+
+    #top{position:fixed;right:16px;bottom:18px;z-index:40;width:50px;height:50px;
+        border-radius:50%;background:var(--blue);color:#fff;border:none;font-size:22px;
+        box-shadow:0 6px 16px rgba(75,91,214,.45);opacity:0;pointer-events:none;
+        transition:opacity .25s;cursor:pointer;}
+    #top.show{opacity:1;pointer-events:auto;}
+
+    @media (prefers-reduced-motion: reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+    <div class="stars"></div>
+    <div class="inner">
+        <div class="lab-badge">🔬 미래똑똑박사 암호 연구소</div>
+        <div class="lock">🔐</div>
+        <h1>수학으로 보는<br><span class="accent">암호 세계</span></h1>
+        <div class="byline"><b>전다인 미래똑똑박사</b> 의 비밀 암호 실험실</div>
+        <div class="level">초등 6학년 ~ 중학교 1학년 체험판</div>
+    </div>
+</header>
+
+<nav>
+    <a href="#intro">암호란?</a>
+    <a href="#life">생활 속 암호 5</a>
+    <a href="#m1">숫자 암호</a>
+    <a href="#m2">시저 암호</a>
+    <a href="#m3">이진수</a>
+    <a href="#m4">소수 사냥</a>
+    <a href="#m5">바코드</a>
+</nav>
+
+<main>
+
+<!-- 인트로 -->
+<section id="intro">
+    <div class="eyebrow">START</div>
+    <h2>암호가 뭐예요?</h2>
+    <p class="intro"><span class="term">암호</span>는 <strong>나랑 친구만 알아볼 수 있게</strong> 글자를 바꾸는 <strong>비밀 규칙</strong>이에요.</p>
+    <p class="intro">그 규칙을 만드는 게 바로 <span class="hl">수학</span>이랍니다! 아래에서 진짜 암호를 직접 만들어 볼 거예요. 🕵️</p>
+</section>
+
+<!-- 생활 속 암호 5가지 -->
+<section id="life">
+    <div class="eyebrow">EVERYDAY</div>
+    <h2>우리 생활 속 암호 5가지</h2>
+    <p class="intro">암호는 영화 속 이야기가 아니에요. 오늘도 이만큼 쓰고 있어요!</p>
+
+    <div class="life-card">
+        <div class="life-num">1</div>
+        <div class="life-body">
+            <div class="life-title"><span class="emo">📱</span>폰 잠금 비밀번호</div>
+            <div class="life-desc">네 자리 숫자 비밀번호는 <strong>0000부터 9999까지 만 가지</strong>! 그래서 다른 사람이 쉽게 못 맞혀요.</div>
+            <span class="math-tag">🔑 숨은 수학 · 경우의 수</span>
+        </div>
+    </div>
+
+    <div class="life-card">
+        <div class="life-num">2</div>
+        <div class="life-body">
+            <div class="life-title"><span class="emo">🛒</span>물건에 붙은 바코드</div>
+            <div class="life-desc">줄무늬는 사실 <strong>숫자</strong>예요. 계산대가 '삑' 읽고, <strong>마지막 숫자</strong>로 잘못 읽었는지 스스로 검사해요.</div>
+            <span class="math-tag">🔑 숨은 수학 · 나머지</span>
+        </div>
+    </div>
+
+    <div class="life-card">
+        <div class="life-num">3</div>
+        <div class="life-body">
+            <div class="life-title"><span class="emo">🔒</span>인터넷 주소의 자물쇠</div>
+            <div class="life-desc">주소창의 자물쇠는 <strong>"이 사이트는 안전해요"</strong>라는 뜻. 아주 큰 <strong>소수</strong>로 비밀을 지켜요.</div>
+            <span class="math-tag">🔑 숨은 수학 · 소수</span>
+        </div>
+    </div>
+
+    <div class="life-card">
+        <div class="life-num">4</div>
+        <div class="life-body">
+            <div class="life-title"><span class="emo">💬</span>메신저 대화</div>
+            <div class="life-desc">메시지는 <strong>보내는 순간 암호로 바뀌어요</strong>. 중간에 누가 몰래 봐도 알 수 없는 글자로요.</div>
+            <span class="math-tag">🔑 숨은 수학 · 규칙(키)</span>
+        </div>
+    </div>
+
+    <div class="life-card">
+        <div class="life-num">5</div>
+        <div class="life-body">
+            <div class="life-title"><span class="emo">🎫</span>기프티콘·쿠폰 번호</div>
+            <div class="life-desc">쿠폰 번호는 아무 숫자가 아니라 <strong>규칙으로 만든 암호</strong>예요. 그래서 아무렇게나 적으면 "없는 번호"가 돼요.</div>
+            <span class="math-tag">🔑 숨은 수학 · 규칙과 검사</span>
+        </div>
+    </div>
+</section>
+
+<!-- 실험실 배너 -->
+<div class="lab-banner">
+    <div class="beaker">🧪</div>
+    <h2>직접 해보기 · 암호 실험실</h2>
+    <p>손가락으로 진짜 암호를 만들고 풀어 봐요!<br>쉬운 것부터 하나씩 도전! 💪</p>
+</div>
+
+<!-- 미션 1: A=1 -->
+<section id="m1">
+    <div class="tool">
+        <div class="tool-head"><span class="tool-tag">실험 1</span><span class="tool-title">🔡 숫자로 말하기 (A=1)</span></div>
+        <div class="tool-sub">A는 1, B는 2 … Z는 26! 글자를 숫자로 바꾸는 가장 쉬운 암호예요.</div>
+        <label class="fld" for="m1in">영어 단어나 숫자를 넣어 보세요</label>
+        <input type="text" id="m1in" placeholder="예: HELLO 또는 8-5-12-12-15" oninput="m1clear()">
+        <div class="btn-row">
+            <button class="act lock-btn" onclick="m1toNum()">🔒 숫자로 바꾸기</button>
+            <button class="act unlock-btn" onclick="m1toLetter()">🔓 글자로 바꾸기</button>
+        </div>
+        <div class="result"><span class="rlabel">결과</span><div class="code-out" id="m1out"><span class="muted">여기에 암호가 나타나요</span></div></div>
+    </div>
+</section>
+
+<!-- 미션 2: 시저 -->
+<section id="m2">
+    <div class="tool">
+        <div class="tool-head"><span class="tool-tag">실험 2</span><span class="tool-title">🏛️ 시저 암호 해독기</span></div>
+        <div class="tool-sub">글자를 정해진 칸만큼 뒤로 밀어요. 열쇠 숫자를 움직여 보세요!</div>
+        <label class="fld" for="m2in">영어 문장을 넣어 보세요</label>
+        <input type="text" id="m2in" placeholder="예: MEET AT THREE" oninput="m2run()">
+        <label class="fld">열쇠(키) — 몇 칸 밀까요?</label>
+        <div class="keyrow">
+            <input type="range" id="m2key" min="1" max="25" value="3" oninput="m2run()">
+            <span class="keyval" id="m2keyval">3</span>
+        </div>
+        <div class="maprow">
+            <div class="top" id="m2top">A B C D E F G ...</div>
+            <div class="bot" id="m2bot">D E F G H I J ...</div>
+        </div>
+        <div class="btn-row">
+            <button class="act lock-btn" onclick="m2mode('enc')">🔒 암호로 만들기</button>
+            <button class="act unlock-btn" onclick="m2mode('dec')">🔓 암호 풀기</button>
+        </div>
+        <div class="result"><span class="rlabel" id="m2rlabel">암호문</span><div class="code-out" id="m2out"><span class="muted">문장을 넣으면 바로 바뀌어요</span></div></div>
+    </div>
+</section>
+
+<!-- 미션 3: 이진수 -->
+<section id="m3">
+    <div class="tool">
+        <div class="tool-head"><span class="tool-tag">실험 3</span><span class="tool-title">💻 이진수 변환기</span></div>
+        <div class="tool-sub">컴퓨터는 0과 1만 써요. 내 생일 날짜를 넣어 컴퓨터 글자로 바꿔 봐요!</div>
+        <label class="fld" for="m3in">숫자를 넣어 보세요 (0 ~ 255)</label>
+        <input type="number" id="m3in" placeholder="예: 15" min="0" max="255" oninput="m3run()">
+        <div class="bulbs" id="m3bulbs"></div>
+        <div class="result"><span class="rlabel">이진수 (0과 1)</span><div class="code-out" id="m3out"><span class="muted">숫자를 넣어 보세요</span></div></div>
+    </div>
+</section>
+
+<!-- 미션 4: 소수 -->
+<section id="m4">
+    <div class="tool">
+        <div class="tool-head"><span class="tool-tag">실험 4</span><span class="tool-title">🔢 소수 사냥꾼</span></div>
+        <div class="tool-sub">배수를 지워 나가면 <strong>소수</strong>만 남아요. (에라토스테네스의 체) 버튼을 눌러 봐요!</div>
+        <div class="sieve" id="m4grid"></div>
+        <div class="sieve-btns">
+            <button onclick="sieve(2)">2의 배수 지우기</button>
+            <button onclick="sieve(3)">3의 배수</button>
+            <button onclick="sieve(5)">5의 배수</button>
+            <button onclick="sieve(7)">7의 배수</button>
+            <button onclick="reveal()" style="background:#eafaf1;border-color:#b6e6cd;color:#12a86e">✨ 소수 확인</button>
+            <button onclick="sieveReset()">↺ 다시</button>
+        </div>
+        <div class="sieve-count" id="m4count">1은 소수가 아니에요. 배수를 지우고 남는 수가 소수예요!</div>
+    </div>
+</section>
+
+<!-- 미션 5: 바코드 -->
+<section id="m5">
+    <div class="tool">
+        <div class="tool-head"><span class="tool-tag">실험 5</span><span class="tool-title">🛒 바코드 검사숫자 만들기</span></div>
+        <div class="tool-sub">앞 숫자를 다 더하고 10으로 나눈 <strong>나머지</strong>를 마지막에 붙여요. 그게 검사숫자!</div>
+        <label class="fld" for="m5in">숫자를 몇 개 넣어 보세요</label>
+        <input type="text" id="m5in" placeholder="예: 437" inputmode="numeric" oninput="m5clear()">
+        <div class="btn-row">
+            <button class="act blue-btn" onclick="m5run()">🧮 검사숫자 계산하기</button>
+        </div>
+        <div class="result"><span class="rlabel">계산 과정</span><div class="code-out" id="m5out"><span class="muted">숫자를 넣어 보세요</span></div></div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="fl">🔐 전다인 미래똑똑박사</div>
+    <div class="fs">수학으로 보는 암호 세계 · 암호 실험실 체험판</div>
+</footer>
+
+</div>
+<button id="top" aria-label="맨 위로">↑</button>
+
+<script>
+/* ---------- 실험 1: A=1 ---------- */
+function m1clear(){}
+function m1toNum(){
+    const t=document.getElementById('m1in').value.toUpperCase();
+    let out=[];
+    for(const ch of t){
+        if(ch>='A'&&ch<='Z') out.push(ch.charCodeAt(0)-64);
+        else if(ch===' ') out.push('/');
+    }
+    setOut('m1out', out.length? out.join('-') : '영어 글자를 넣어 주세요');
+}
+function m1toLetter(){
+    const t=document.getElementById('m1in').value;
+    const parts=t.split(/[^0-9]+/).filter(x=>x!=='');
+    let out='';
+    for(const p of parts){
+        const n=parseInt(p,10);
+        if(n>=1&&n<=26) out+=String.fromCharCode(64+n);
+        else out+='?';
+    }
+    setOut('m1out', out || '1부터 26까지 숫자를 넣어 주세요');
+}
+
+/* ---------- 실험 2: 시저 ---------- */
+let m2curMode='enc';
+function caesar(text,shift){
+    let out='';
+    for(const ch of text){
+        const c=ch.charCodeAt(0);
+        if(c>=65&&c<=90) out+=String.fromCharCode((c-65+shift+26)%26+65);
+        else if(c>=97&&c<=122) out+=String.fromCharCode((c-97+shift+26)%26+97);
+        else out+=ch;
+    }
+    return out;
+}
+function m2mode(m){ m2curMode=m; m2run(); }
+function m2run(){
+    const key=parseInt(document.getElementById('m2key').value,10);
+    document.getElementById('m2keyval').textContent=key;
+    // 매핑 미리보기
+    const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    document.getElementById('m2top').textContent=AZ.split('').join(' ');
+    document.getElementById('m2bot').textContent=caesar(AZ,key).split('').join(' ');
+    // 결과
+    const text=document.getElementById('m2in').value;
+    const shift=(m2curMode==='enc')? key : -key;
+    document.getElementById('m2rlabel').textContent=(m2curMode==='enc')?'🔒 암호문':'🔓 푼 문장';
+    if(text.trim()==='') { setOut('m2out','문장을 넣으면 바로 바뀌어요'); return; }
+    setOut('m2out', caesar(text,shift));
+}
+
+/* ---------- 실험 3: 이진수 ---------- */
+function m3run(){
+    const raw=document.getElementById('m3in').value;
+    const bulbs=document.getElementById('m3bulbs');
+    const pv=[128,64,32,16,8,4,2,1];
+    let n=parseInt(raw,10);
+    if(raw===''||isNaN(n)){ bulbs.innerHTML=''; setOut('m3out','숫자를 넣어 보세요'); return; }
+    if(n<0||n>255){ bulbs.innerHTML=''; setOut('m3out','0부터 255까지 넣어 주세요 😊'); return; }
+    let bits=n.toString(2).padStart(8,'0');
+    let html='', onvals=[];
+    for(let i=0;i<8;i++){
+        const on=bits[i]==='1';
+        if(on) onvals.push(pv[i]);
+        html+=`<div class="bulb ${on?'on':''}"><div class="dot">${bits[i]}</div><div class="pv">${pv[i]}</div></div>`;
+    }
+    bulbs.innerHTML=html;
+    const sum = onvals.length? onvals.join(' + ')+' = '+n : '0';
+    setOut('m3out', bits + '<br><span style="font-size:14px;color:#5f6b86">'+sum+'</span>');
+}
+
+/* ---------- 실험 4: 소수 ---------- */
+function buildGrid(){
+    const g=document.getElementById('m4grid'); g.innerHTML='';
+    for(let i=1;i<=50;i++){
+        const d=document.createElement('div');
+        d.className='cell'+(i===1?' one':''); d.id='c'+i; d.textContent=i;
+        g.appendChild(d);
+    }
+}
+function sieve(p){
+    for(let i=1;i<=50;i++){
+        if(i!==1 && i%p===0 && i!==p){
+            const c=document.getElementById('c'+i);
+            c.classList.add('crossed'); c.classList.remove('prime');
+        }
+    }
+    countRemaining();
+}
+function countRemaining(){
+    let count=0;
+    for(let i=2;i<=50;i++){ if(!document.getElementById('c'+i).classList.contains('crossed')) count++; }
+    document.getElementById('m4count').innerHTML='남은 수 : <b>'+count+'개</b> · 배수를 더 지워 보세요';
+}
+function reveal(){
+    let count=0;
+    for(let i=2;i<=50;i++){
+        const c=document.getElementById('c'+i);
+        if(!c.classList.contains('crossed')){ c.classList.add('prime'); count++; }
+    }
+    document.getElementById('m4count').innerHTML='남은 수는 모두 <b>소수 '+count+'개</b>! 🎉';
+}
+function sieveReset(){
+    buildGrid();
+    document.getElementById('m4count').innerHTML='1은 소수가 아니에요. 배수를 지우고 남는 수가 소수예요!';
+}
+
+/* ---------- 실험 5: 바코드 ---------- */
+function m5clear(){}
+function m5run(){
+    const s=document.getElementById('m5in').value.replace(/\D/g,'');
+    if(s.length<1){ setOut('m5out','숫자를 넣어 주세요'); return; }
+    let sum=0, parts=[];
+    for(const d of s){ sum+=(+d); parts.push(d); }
+    const chk=sum%10;
+    const txt='① 다 더하기 : '+parts.join(' + ')+' = '+sum
+        +'<br>② 10으로 나눈 나머지 : '+chk
+        +'<br>③ 완성된 번호 : <span style="color:#12a86e">'+s+chk+'</span>';
+    setOut('m5out', txt);
+}
+
+/* ---------- 공통 ---------- */
+function setOut(id, html){ document.getElementById(id).innerHTML=html; }
+
+/* 초기화 */
+buildGrid(); m2run();
+
+/* 맨 위로 */
+const btn=document.getElementById('top');
+window.addEventListener('scroll',()=>{ btn.classList.toggle('show', window.scrollY>500); });
+btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
